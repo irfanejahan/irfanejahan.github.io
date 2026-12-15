@@ -140,7 +140,8 @@ th{font-size:13px;color:var(--soft);font-weight:600}
       <p style="margin:0;font-weight:700">Your first 3 assignments are free.</p>
     </div>
     <div style="flex:1 1 280px;max-width:380px">
-      <button class="go gold" id="gBtn" type="button" style="font-size:17px">Continue with Google</button>
+      <div id="gsi" style="min-height:48px;display:flex;justify-content:center;margin-top:8px"></div>
+      <button class="go gold" id="gBtn" type="button" style="font-size:17px" hidden>Continue with Google</button>
       <p class="soft" style="text-align:center;margin:10px 0 0">One tap with your Gmail. No new password.</p>
       <div id="inApp" class="warn" hidden>You opened this inside an app (WhatsApp, Facebook or Instagram). Google sign-in does not work there. Tap the ⋮ menu and choose <b>Open in Chrome</b> (or Safari), then sign in.</div>
       <details style="margin-top:14px">
@@ -356,6 +357,7 @@ footer small{display:block;opacity:.75}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://accounts.google.com/gsi/client" async></script>
 <script src="config.js"></script>
 <script>
 {
@@ -429,7 +431,24 @@ $('eUp').addEventListener('click',async()=>{const {e,p}=emailBits();if(!e||p.len
   catch(x){say('authMsg',x.code==='auth/email-already-in-use'?'This email already has an account. Tap Sign in.':'Could not create the account. Please check the email.',true)}});
 $('eReset').addEventListener('click',async()=>{const {e}=emailBits();if(!e)return say('authMsg','Type your email first.',true);
   try{await auth.sendPasswordResetEmail(e);say('authMsg','We sent you an email to set a new password.')}catch(x){say('authMsg','Could not send the email. Please check it.',true)}});
-$('out').addEventListener('click',()=>auth.signOut());
+$('out').addEventListener('click',()=>{try{google.accounts.id.disableAutoSelect()}catch(e){}auth.signOut()});
+let gsiDone=false;
+function gsiInit(tries){
+  if(gsiDone)return;
+  if(window.google&&google.accounts&&google.accounts.id&&cfg.googleClientId){
+    gsiDone=true;
+    google.accounts.id.initialize({client_id:cfg.googleClientId,callback:async r=>{
+      try{await auth.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(r.credential))}
+      catch(e){say('authMsg','Sign-in did not finish. Please try again.',true)}
+    }});
+    const w=Math.min(380,Math.max(240,$('gsi').clientWidth||320));
+    google.accounts.id.renderButton($('gsi'),{theme:'filled_blue',size:'large',shape:'pill',text:'continue_with',width:w});
+    return;
+  }
+  if((tries||0)>40){$('gBtn').hidden=false;$('gsi').hidden=true;return}
+  setTimeout(()=>gsiInit((tries||0)+1),150);
+}
+gsiInit(0);
 
 auth.onAuthStateChanged(async u=>{
   $('who').hidden=!u;$('tabs').hidden=true;
