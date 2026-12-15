@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irfan e Jahan · Iqbal Online Evaluation Portal</title>
+<meta name="description" content="Get your CSS and PMS answers checked like a real examiner. Upload photos of your pages from your phone. 3 assignments free. Irfan e Jahan · Learning by Doing · IIES.">
+<meta name="theme-color" content="#0b5d45">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a17);--ink:light-dark(#14201c,#e9f1ee);--soft:light-dark(#5a6b65,#a3b6af);--main:#0b5d45;--main2:light-dark(#e6f2ee,#16302a);--gold:#f0b429;--red:#c0392b;--line:light-dark(#d9e4e0,#26403a);--card:light-dark(#ffffff,#13231f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0 0 .4em}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer;border:0;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:600}
+button:disabled{opacity:.55;cursor:wait}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--main);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-block:16px}
+.brand b{display:block;font-size:22px;font-weight:800}
+.brand span{font-size:14px;opacity:.85}
+.tabs{display:flex;gap:6px;background:rgba(255,255,255,.12);padding:4px;border-radius:12px}
+.tabs button{background:transparent;color:#fff}
+.tabs button[aria-pressed=true]{background:var(--gold);color:#14201c}
+.who{display:flex;gap:8px;align-items:center;font-size:14px}
+.who button{background:rgba(255,255,255,.12);color:#fff;min-height:40px;padding:6px 12px;font-size:14px}
+.chan{background:#08402f;color:#fff}
+.chan .wrap{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding-block:8px}
+.chan span{font-size:14px;opacity:.85}
+.chan a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;background:rgba(255,255,255,.12);padding:8px 12px;border-radius:99px;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.chan a i{font-style:normal;font-weight:400;opacity:.8}
+</style>
+<header>
+  <div class="wrap">
+    <div class="brand"><b>Irfan e Jahan</b><span>Iqbal Online Evaluation Portal · Learning by Doing</span></div>
+    <div class="tabs" id="tabs" role="group" aria-label="Choose view" hidden>
+      <button id="tStu" aria-pressed="true">Student view</button>
+      <button id="tAdm" aria-pressed="false">Teacher view</button>
+    </div>
+    <div class="who" id="who" hidden><span id="whoName"></span><button id="out" type="button">Sign out</button></div>
+  </div>
+</header>
+<nav class="chan" aria-label="Our channels">
+  <div class="wrap">
+    <span>Follow us:</span>
+    <a href="https://www.youtube.com/@lrfan-e-jahan">YouTube <i>Irfan e Jahan</i></a>
+    <a href="https://www.facebook.com/profile.php?id=61564113220838">Facebook <i>Irfan Iqbal (Irfan e Jahan)</i></a>
+    <a href="https://www.instagram.com/iqbal.syedirfan/">Instagram <i>@iqbal.syedirfan</i></a>
+  </div>
+</nav>
+
+<style>
+main{padding-block:24px 48px}
+.grid{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.grid.two{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.hero{background:var(--main2);border:0;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.credits{display:flex;align-items:baseline;gap:8px}
+.credits strong{font-size:52px;font-weight:800;color:var(--main);line-height:1}
+@media(prefers-color-scheme:dark){.credits strong{color:var(--gold)}}
+.soft{color:var(--soft);font-size:14px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input[type=text],input[type=email],input[type=password],input[type=number],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+input[type=file]{max-width:100%;font-size:15px}
+textarea{min-height:80px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}
+.check input{width:22px;height:22px;flex:none;margin-top:1px}
+.go{background:var(--main);color:#fff;width:100%;margin-top:16px}
+.gold{background:var(--gold);color:#14201c}
+.ghost{background:var(--main2);color:var(--ink)}
+.small{min-height:40px;padding:6px 12px;font-size:14px}
+.msg{margin-top:10px;font-size:14px;font-weight:600}
+.msg.bad{color:var(--red)}
+.list{display:grid;gap:10px;margin-top:8px}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.item h3{font-size:16px;margin:0}
+.pill{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.s1{background:#fff3d1;color:#7a5600}.s2{background:#ffe1dd;color:#8a1f12}.s3{background:#d9f2e7;color:#0b5d45}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:10px;font-weight:600;min-height:40px;padding:6px 12px;font-size:14px}
+.price{font-size:32px;font-weight:800}
+.bank{background:var(--main2);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:10px}
+.pick{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.pick label{margin:0;display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;border-radius:12px;font-size:16px;cursor:pointer;padding:10px}
+.pick label.cam{background:var(--main);color:#fff}
+.pick label.lib{background:var(--main2);color:var(--ink)}
+.pick label.lib:has(input:checked){background:var(--main);color:#fff}
+.pick input{position:absolute;width:1px;height:1px;opacity:0}
+.pick label:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.thumbs{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));margin-top:10px}
+.thumb{position:relative;aspect-ratio:3/4;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--main2)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb b{position:absolute;left:4px;top:4px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:1px 6px;border-radius:6px}
+.thumb button{position:absolute;right:2px;top:2px;min-height:32px;width:32px;padding:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:16px}
+.pdfname{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.count{font-weight:700;margin-top:8px}
+.shelves{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:10px}
+.shelf{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.shelf h3{font-size:16px}
+.shelf ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.shelf li{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:15px}
+.lock{background:var(--main2);border-radius:12px;padding:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:12px}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.stat{background:var(--main);color:#fff;border-radius:16px;padding:16px}
+.stat:nth-child(2){background:var(--gold);color:#14201c}
+.stat.pale{background:var(--main2);color:var(--ink)}
+.stat b{display:block;font-size:40px;font-weight:800;line-height:1.1}
+.task{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:8px}
+.task .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.task .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.task .acts input[type=number]{width:110px}
+.task .acts input[type=file]{flex:1 1 200px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:600}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}}
+.busy{position:fixed;inset:auto 16px 16px auto;background:#14201c;color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;font-weight:600;z-index:20}
+.warn{background:#fff3d1;color:#5a4000;border-radius:12px;padding:12px 14px;font-size:14px;margin-top:12px}
+</style>
+<main class="wrap">
+
+<!-- Signed out -->
+<section id="welcome" hidden>
+  <div class="card hero">
+    <div style="max-width:640px">
+      <h1 style="font-size:clamp(30px,6vw,46px)">Get your CSS and PMS answers checked like a real examiner</h1>
+      <p style="margin:0 0 6px">Take photos of your handwritten pages on your phone and upload them. You get marks, numbered remarks, a model outline and tips.</p>
+      <p style="margin:0;font-weight:700">Your first 3 assignments are free.</p>
+    </div>
+    <div style="flex:1 1 280px;max-width:380px">
+      <button class="go gold" id="gBtn" type="button" style="font-size:17px">Continue with Google</button>
+      <p class="soft" style="text-align:center;margin:10px 0 0">One tap with your Gmail. No new password.</p>
+      <div id="inApp" class="warn" hidden>You opened this inside an app (WhatsApp, Facebook or Instagram). Google sign-in does not work there. Tap the ⋮ menu and choose <b>Open in Chrome</b> (or Safari), then sign in.</div>
+      <details style="margin-top:14px">
+        <summary style="cursor:pointer;font-weight:600">No Gmail? Use email and password</summary>
+        <label for="eName">Your name (for new accounts)</label><input id="eName" type="text" autocomplete="name">
+        <label for="eMail">Email</label><input id="eMail" type="email" autocomplete="email">
+        <label for="ePass">Password (at least 6 characters)</label><input id="ePass" type="password" autocomplete="current-password">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <button class="ghost" id="eIn" type="button">Sign in</button>
+          <button class="ghost" id="eUp" type="button">Create account</button>
+          <button class="ghost" id="eReset" type="button">Forgot password</button>
+        </div>
+      </details>
+      <div id="authMsg" class="msg" role="status"></div>
+    </div>
+  </div>
+  <div class="grid two" style="margin-top:20px">
+    <div class="card">
+      <h2>How it works</h2>
+      <ol style="margin:0;padding-inline-start:20px;display:grid;gap:6px">
+        <li>Sign in with your Gmail. You get 3 free credits.</li>
+        <li>Choose the subject and type the exam question.</li>
+        <li>Take photos of your pages (up to 12) and submit.</li>
+        <li>Get your marked copy back here, with an email to tell you.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2>Rs 10,000 for 50 assignments</h2>
+      <p style="margin:0">All CSS and PMS Punjab subjects. No time limit: credits never expire. The package also opens the members' library: the complete PMS Punjab 2026-27 Booklets and more.</p>
+      <p style="margin:10px 0 0;font-weight:600">Can't afford it? Sign in and apply for a free scholarship.</p>
+    </div>
+  </div>
+</section>
+
+<!-- First time -->
+<section id="setup" hidden>
+  <div class="card" style="max-width:520px">
+    <h2>Welcome! Tell us about yourself</h2>
+    <label for="pName">Your full name</label><input id="pName" type="text" autocomplete="name">
+    <label for="pExam">Preparing for</label>
+    <select id="pExam"><option>CSS</option><option>PMS Punjab</option><option>CSS and PMS</option><option>Other</option></select>
+    <button class="go" id="pSave" type="button">Start</button>
+    <div id="pMsg" class="msg" role="status"></div>
+  </div>
+</section>
+
+<!-- Student -->
+<section id="student" hidden>
+  <div class="card hero">
+    <div>
+      <h1 id="hello">Welcome</h1>
+      <p class="soft" style="margin:0">Upload your answers in any CSS or PMS subject. You get marks, comments and tips.</p>
+      <p style="margin:8px 0 0;font-weight:600">Can't afford it? <a href="#schol" style="color:inherit">Apply for a free scholarship</a></p>
+    </div>
+    <div>
+      <div class="credits"><strong id="cr">0</strong><span>credits left</span></div>
+      <div class="soft">1 credit = 1 assignment (up to 12 pages) · never expires</div>
+    </div>
+  </div>
+
+  <div class="grid two" style="margin-top:20px">
+    <div class="card">
+      <h2>Submit an assignment</h2>
+      <form id="up" novalidate>
+        <label for="subj">Subject</label>
+        <select id="subj"></select>
+        <div id="otherBox" hidden><label for="other">Write the subject name</label><input id="other" type="text"></div>
+        <label for="q">Exam question</label>
+        <textarea id="q" placeholder="Type or paste the question you answered"></textarea>
+        <label for="tm">Total marks</label><input id="tm" type="number" min="1" value="20" style="max-width:200px">
+        <label>Your answer</label>
+        <div class="pick">
+          <label class="cam">Take photos of pages<input id="cam" type="file" accept="image/*" capture="environment" multiple></label>
+          <label class="lib">Choose photos or a PDF<input id="pdf" type="file" accept="image/*,application/pdf" multiple></label>
+        </div>
+        <div id="picked"></div>
+        <p class="soft" style="margin:6px 0 0">One photo per page, in good light, with the whole page showing. You can add more photos one by one. The portal joins them into one PDF.</p>
+        <label class="check"><input id="share" type="checkbox"> IIES may share my marked answer on Instagram, with my name hidden.</label>
+        <button class="go" type="submit" id="subBtn">Submit (1 credit)</button>
+        <div id="upMsg" class="msg" role="status"></div>
+      </form>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>My assignments</h2>
+        <div id="mine" class="list"></div>
+      </div>
+      <div class="card" id="buy">
+        <h2>Buy more credits</h2>
+        <div class="price">Rs 10,000 <span class="soft" style="font-size:16px;font-weight:400">for 50 assignments</span></div>
+        <p style="margin:6px 0 0;font-weight:600">No time limit. Your credits never expire.</p>
+        <div class="bank">Pay by bank transfer (any bank app, Easypaisa or JazzCash) to:<br>Bank: <b>Allied Bank Limited</b><br>Account title: <b>Syed Irfan Iqbal</b><br>IBAN: <b id="iban" style="overflow-wrap:anywhere">PK95ABPA0010008528900020</b>
+          <div><button class="ghost small" id="cpIban" type="button" style="margin-top:8px">Copy IBAN</button></div></div>
+        <label for="rc">Upload payment receipt (photo or PDF)</label>
+        <input id="rc" type="file" accept="image/*,application/pdf">
+        <button class="go gold" id="payBtn" type="button">Send receipt</button>
+        <div id="payMsg" class="msg" role="status"></div>
+        <div id="myPays" class="list"></div>
+      </div>
+      <div class="card" id="schol" style="border:2px solid var(--gold)">
+        <h2>Scholarships</h2>
+        <p style="margin:0">Can't afford the package? Irfan e Jahan gives free credits to deserving students. Tell us a little about yourself. Your request stays private.</p>
+        <label for="sWhy">Why do you need help? (a few lines)</label>
+        <textarea id="sWhy" placeholder="e.g. I am preparing for PMS while working and cannot pay the full fee."></textarea>
+        <button class="go gold" id="sBtn" type="button">Apply for a scholarship</button>
+        <div id="sMsg" class="msg" role="status"></div>
+      </div>
+      <div class="card" id="voice">
+        <h2>Suggestions and complaints</h2>
+        <p style="margin:0">Tell us how we can do better. Sir Irfan reads every message.</p>
+        <div class="pick" role="radiogroup" aria-label="Type of message" style="margin-top:12px">
+          <label class="lib"><input type="radio" name="fbT" value="Suggestion" checked> Suggestion</label>
+          <label class="lib"><input type="radio" name="fbT" value="Complaint"> Complaint</label>
+        </div>
+        <label for="fbText">Your message</label>
+        <textarea id="fbText" placeholder="Write your suggestion or complaint"></textarea>
+        <label class="check"><input id="fbAnon" type="checkbox"> Send without my name</label>
+        <button class="go" id="fbBtn" type="button">Send</button>
+        <div id="fbMsg" class="msg" role="status"></div>
+        <div id="fbMine" class="list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="libCard" style="margin-top:20px">
+    <h2>Members' library</h2>
+    <p class="soft" style="margin:0">Notes, booklets and past papers for every subject, for students on the Rs 10,000 package or a scholarship.</p>
+    <div id="libLock"></div>
+    <div class="shelves" id="shelves"></div>
+  </div>
+</section>
+
+<!-- Teacher -->
+<section id="admin" hidden>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+    <h1 style="margin:0">Teacher desk</h1>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="ghost small" id="refresh" type="button">Refresh</button>
+      <a class="btn ghost" id="sheetLink" href="#">Open data sheet</a>
+      <a class="btn ghost" id="folderLink" href="#">Open Drive folder</a>
+    </div>
+  </div>
+  <div class="stats" style="margin-top:14px">
+    <div class="stat"><b id="nNew">0</b>To check</div>
+    <div class="stat"><b id="nPay">0</b>Payments to approve</div>
+    <div class="stat pale"><b id="nDone">0</b>Returned</div>
+    <div class="stat pale"><b id="nInc">Rs 0</b>Income (approved)</div>
+  </div>
+  <div class="grid two" style="margin-top:20px">
+    <div class="grid">
+      <div class="card">
+        <h2>New assignments</h2>
+        <p class="soft">Open each PDF, get it marked by Claude, then choose the marked PDF, type the marks and tap Return. The student gets an email.</p>
+        <div id="queue" class="list"></div>
+      </div>
+      <div class="card">
+        <h2>Students</h2>
+        <p class="soft" style="margin-top:0">Scholarship: give free credits to a deserving student.</p>
+        <table class="stack"><thead><tr><th>Name</th><th>Credits</th><th>Package</th><th>Scholarship</th></tr></thead><tbody id="studs"></tbody></table>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card"><h2>Payments</h2><div id="pays" class="list"></div></div>
+      <div class="card"><h2>Scholarship requests</h2><div id="sReqs" class="list"></div></div>
+      <div class="card"><h2>Suggestions and complaints</h2><div id="fbIn" class="list"></div></div>
+      <div class="card">
+        <h2>Add a PDF to the library</h2>
+        <label for="lSubj">Subject (shelf name)</label>
+        <input id="lSubj" type="text" list="lSubjList" placeholder="e.g. PMS Punjab · General Knowledge">
+        <datalist id="lSubjList"></datalist>
+        <label for="lName">PDF title</label>
+        <input id="lName" type="text" placeholder="e.g. Part 1 (Lessons 1–7)">
+        <label for="lFile">PDF file</label>
+        <input id="lFile" type="file" accept="application/pdf">
+        <label class="check"><input id="lFree" type="checkbox"> Free sample (everyone can open it)</label>
+        <button class="go" id="lBtn" type="button">Add to library</button>
+        <div id="lMsg" class="msg" role="status"></div>
+        <div id="libList" class="soft" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+#free{background:var(--main);color:#fff;padding-block:36px}
+#free h2{font-size:32px}
+#free p{opacity:.9;max-width:62ch}
+.res{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:18px}
+.res a{display:block;background:#fff;color:#14201c;text-decoration:none;border-radius:14px;padding:16px;min-height:44px}
+.res a b{display:block;font-size:17px}
+.res a span{font-size:14px;color:#5a6b65}
+.tag{display:inline-block;background:var(--gold);color:#14201c!important;font-size:12px!important;font-weight:700;padding:2px 8px;border-radius:99px;margin-bottom:6px}
+footer{background:#08402f;color:#fff;padding-block:28px}
+footer small{display:block;opacity:.75}
+</style>
+<section id="free">
+  <div class="wrap">
+    <h2>Free for everyone</h2>
+    <p>A taste of Irfan e Jahan for every visitor. The full subject library opens with the Rs 10,000 package.</p>
+    <div class="res" id="resList"></div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <small>Iqbal Institute of English Studies by Irfan e Jahan · Learning by Doing · Learning for Life</small>
+  </div>
+</footer>
+<div class="busy" id="busy" role="status" hidden>Please wait…</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cfg=window.PORTAL||{};
+const SUBJECTS={
+ "CSS compulsory":["English Essay","English (Précis & Composition)","General Science & Ability","Current Affairs","Pakistan Affairs","Islamic Studies","Comparative Study of Major Religions"],
+ "PMS Punjab papers":["PMS English Essay","PMS English (Précis & Composition)","PMS General Knowledge","PMS Mental Ability and Reasoning","PMS Pakistan Studies I","PMS Pakistan Studies II","PMS International Affairs","PMS Economy and Development","PMS Islamic Studies","PMS Urdu"],
+ "Optional subjects":["International Relations","Political Science","Public Administration","Governance & Public Policies","Economics","Sociology","Criminology","Gender Studies","Psychology","Philosophy","Journalism & Mass Communication","History of Pakistan & India","Islamic History & Culture","British History","European History","History of USA","Constitutional Law","International Law","Muslim Law & Jurisprudence","Mercantile Law","Criminal Law","Accountancy & Auditing","Business Administration","Computer Science","Applied Mathematics","Pure Mathematics","Statistics","Physics","Chemistry","Geography","Geology","Environmental Science","Agriculture & Forestry","Botany","Zoology","Town Planning & Urban Management","English Literature","Urdu Literature","Persian","Arabic","Punjabi","Sindhi","Pashto","Balochi"],
+ "Other":["Other subject"]
+};
+$('subj').innerHTML=Object.entries(SUBJECTS).map(([g,l])=>`<optgroup label="${esc(g)}">${l.map(s=>`<option>${esc(s)}</option>`).join('')}</optgroup>`).join('');
+$('subj').addEventListener('change',()=>{$('otherBox').hidden=$('subj').value!=="Other subject"});
+const FREE=[
+ {t:"PDF",n:"30 CSS / PMS Essay Outlines Booklet",d:"Thesis, arguments, facts and way forward for 30 topics",u:"https://drive.google.com/drive/folders/1GkuA3CUjv9C3m8ruH0hVq57m7z_5CPdQ"},
+ {t:"Video course",n:"CSS / PMS Essay Outlines",d:"All 30 essay episodes in Urdu + English",u:"https://www.youtube.com/playlist?list=PLcal5CnpxARY"},
+ {t:"Video course",n:"Everyday Science MCQs",d:"80 parts with answers",u:"https://www.youtube.com/@lrfan-e-jahan"},
+ {t:"Video course",n:"Islamic Studies MCQs",d:"Short videos for quick revision",u:"https://www.youtube.com/@lrfan-e-jahan"}
+];
+$('resList').innerHTML=FREE.map(r=>`<a href="${esc(r.u)}"><span class="tag">${esc(r.t)}</span><b>${esc(r.n)}</b><span>${esc(r.d)}</span></a>`).join('');
+
+/* ---------- helpers ---------- */
+let busyN=0;
+function busy(on,text){busyN+=on?1:-1;$('busy').hidden=busyN<=0;if(text&&on)$('busy').textContent=text}
+function say(id,text,bad){const m=$(id);m.className='msg'+(bad?' bad':'');m.textContent=text}
+function b64(blob){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(blob)})}
+async function api(action,data){
+  const u=firebase.auth().currentUser;if(!u)throw new Error('Please sign in again.');
+  const token=await u.getIdToken();
+  const r=await fetch(cfg.api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action,token},data||{}))});
+  const j=await r.json();
+  if(!j.ok)throw new Error(j.error||'Something went wrong. Please try again.');
+  return j.data;
+}
+function show(which){['welcome','setup','student','admin'].forEach(k=>$(k).hidden=k!==which)}
+
+/* ---------- photos -> PDF ---------- */
+function loadImg(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>ok({i,u});i.onerror=()=>no(new Error('A photo could not be read. Please take it again.'));i.src=u})}
+async function photosToPdf(files){
+  const {jsPDF}=window.jspdf;let doc=null;
+  for(const f of files){
+    const {i,u}=await loadImg(f);
+    const s=Math.min(1,1600/Math.max(i.naturalWidth,i.naturalHeight));
+    const c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*s);c.height=Math.round(i.naturalHeight*s);
+    c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);
+    const jpg=c.toDataURL('image/jpeg',0.72),pw=595,ph=842,r=Math.min(pw/c.width,ph/c.height),w=c.width*r,h=c.height*r;
+    if(!doc)doc=new jsPDF({unit:'pt',format:'a4'});else doc.addPage('a4');
+    doc.addImage(jpg,'JPEG',(pw-w)/2,(ph-h)/2,w,h);
+  }
+  return doc.output('blob');
+}
+async function pdfPages(file){const d=await PDFLib.PDFDocument.load(await file.arrayBuffer(),{ignoreEncryption:true});return d.getPageCount()}
+
+/* ---------- auth ---------- */
+const ua=navigator.userAgent||'';
+const inApp=/FBAN|FBAV|Instagram|Line\/|; wv\)|WhatsApp/i.test(ua);
+$('inApp').hidden=!inApp;
+let ME=null,VIEW='student';
+firebase.initializeApp(cfg.firebase);
+const auth=firebase.auth();
+$('gBtn').addEventListener('click',async()=>{
+  try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}
+  catch(e){if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')say('authMsg',inApp?'Please open this page in Chrome or Safari, then sign in.':'Sign-in did not finish. Please try again.',true)}
+});
+function emailBits(){return{e:$('eMail').value.trim(),p:$('ePass').value}}
+$('eIn').addEventListener('click',async()=>{const {e,p}=emailBits();if(!e||!p)return say('authMsg','Please type your email and password.',true);
+  try{await auth.signInWithEmailAndPassword(e,p)}catch(x){say('authMsg','Email or password is not right.',true)}});
+$('eUp').addEventListener('click',async()=>{const {e,p}=emailBits();if(!e||p.length<6)return say('authMsg','Please type your email and a password of at least 6 characters.',true);
+  try{const c=await auth.createUserWithEmailAndPassword(e,p);const n=$('eName').value.trim();if(n)await c.user.updateProfile({displayName:n})}
+  catch(x){say('authMsg',x.code==='auth/email-already-in-use'?'This email already has an account. Tap Sign in.':'Could not create the account. Please check the email.',true)}});
+$('eReset').addEventListener('click',async()=>{const {e}=emailBits();if(!e)return say('authMsg','Type your email first.',true);
+  try{await auth.sendPasswordResetEmail(e);say('authMsg','We sent you an email to set a new password.')}catch(x){say('authMsg','Could not send the email. Please check it.',true)}});
+$('out').addEventListener('click',()=>auth.signOut());
+
+auth.onAuthStateChanged(async u=>{
+  $('who').hidden=!u;$('tabs').hidden=true;
+  if(!u){ME=null;show('welcome');return}
+  $('whoName').textContent=u.displayName||u.email;
+  await loadMe();
+});
+async function loadMe(){
+  busy(true,'Loading…');
+  try{ME=await api('me');}
+  catch(e){busy(false);show('welcome');say('authMsg',e.message,true);return}
+  busy(false);
+  $('tabs').hidden=!ME.teacher;
+  if(!ME.user.name&&!ME.teacher){$('pName').value=firebase.auth().currentUser.displayName||'';show('setup');return}
+  if(ME.teacher&&VIEW==='admin'){show('admin');loadAdmin()}else{show('student');drawStudent()}
+}
+$('pSave').addEventListener('click',async()=>{
+  const n=$('pName').value.trim();if(n.length<3)return say('pMsg','Please type your full name.',true);
+  const b=$('pSave');b.disabled=true;
+  try{await api('profile',{name:n,exam:$('pExam').value});await loadMe()}catch(e){say('pMsg',e.message,true)}
+  b.disabled=false;
+});
+
+/* ---------- student ---------- */
+function drawStudent(){
+  const u=ME.user;
+  $('hello').textContent='Welcome, '+(String(u.name||'').split(' ')[0]||'student');
+  $('cr').textContent=u.credits;
+  $('mine').innerHTML=ME.subs.length?ME.subs.map(x=>`<div class="item"><div><h3>${esc(x.subj)}</h3><div class="soft">${esc(x.date)} · ${x.pg} ${x.pg==1?'page':'pages'}</div></div>${x.status==='Returned'&&x.marked?`<a class="btn ghost" href="${esc(x.marked)}">See marked copy · ${esc(x.score)}/${esc(x.tm)}</a>`:`<span class="pill s1">Submitted</span>`}</div>`).join(''):'<p class="soft">Nothing yet. Your first 3 are free.</p>';
+  $('myPays').innerHTML=ME.pays.map(p=>`<div class="item"><div><h3>Payment receipt</h3><div class="soft">${esc(p.date)}</div></div><span class="pill ${p.status==='Approved'?'s3':p.status==='Rejected'?'s2':'s1'}">${p.status==='Approved'?'Approved · +50 credits':p.status==='Rejected'?'Payment not found. Please contact us.':'Waiting for approval'}</span></div>`).join('');
+  const sr=ME.sreq[ME.sreq.length-1];
+  $('sBtn').disabled=!!(sr&&sr.status==='Pending');
+  if(sr)say('sMsg',sr.status==='Pending'?'Request sent. You will hear back soon.':sr.status==='Not approved'?'We could not approve your request this time.':'Approved! Your free credits have been added.',sr.status==='Not approved');
+  $('fbMine').innerHTML=ME.fb.slice().reverse().map(f=>`<div class="item"><div><h3>${esc(f.type)}</h3><div class="soft">${esc(f.date)}</div></div><span class="pill ${f.done===true||f.done==='TRUE'?'s3':'s1'}">${f.done===true||f.done==='TRUE'?'Resolved':'Received'}</span></div>`).join('');
+  const open=u.paid===true||u.paid==='TRUE'||ME.teacher;
+  $('libLock').innerHTML=open?'':`<div class="lock"><b>Locked. Buy the 50-assignment package to open the library${ME.libCount?` (${ME.libCount} PDFs)`:''}.</b><a class="btn gold" href="#buy">Buy package</a></div>`;
+  const shelves={};ME.lib.forEach(l=>{(shelves[l.subject]=shelves[l.subject]||[]).push(l)});
+  $('shelves').innerHTML=Object.keys(shelves).length?Object.entries(shelves).map(([k,l])=>`<div class="shelf"><h3>${esc(k)}</h3><ul>${l.map(t=>`<li><span>${esc(t.title)}</span><a class="btn ghost" href="${esc(t.url)}">Open</a></li>`).join('')}</ul></div>`).join(''):(open?'<p class="soft">The library is being filled. Please check back soon.</p>':'');
+}
+let pics=[],pdfFile=null,pdfCount=0;
+function showPicked(){
+  const box=$('picked');
+  if(pdfFile){box.innerHTML=`<div class="pdfname"><span>${esc(pdfFile.name)} · ${pdfCount} ${pdfCount===1?'page':'pages'}</span><button type="button" class="ghost small" data-clear="1">Remove</button></div>`;return}
+  box.innerHTML=pics.length?`<div class="count">${pics.length} of 12 pages</div><div class="thumbs">${pics.map((u,i)=>`<div class="thumb"><img src="${u.url}" alt="Page ${i+1}"><b>${i+1}</b><button type="button" aria-label="Remove page ${i+1}" data-rm="${i}">×</button></div>`).join('')}</div>`:'';
+}
+async function addFiles(list){
+  const fs=[...list];if(!fs.length)return;
+  const pdf=fs.find(f=>f.type==='application/pdf'||/\.pdf$/i.test(f.name));
+  if(pdf){
+    pics.forEach(u=>URL.revokeObjectURL(u.url));pics=[];
+    try{pdfCount=await pdfPages(pdf);pdfFile=pdf}catch(e){pdfFile=null;say('upMsg','This PDF could not be opened. Please try another file or take photos.',true)}
+  }else{pdfFile=null;fs.filter(f=>f.type.startsWith('image/')||/\.(jpe?g|png|heic|webp)$/i.test(f.name)).forEach(f=>pics.push({f,url:URL.createObjectURL(f)}))}
+  showPicked();
+}
+$('cam').addEventListener('change',e=>{addFiles(e.target.files);e.target.value=''});
+$('pdf').addEventListener('change',e=>{addFiles(e.target.files);e.target.value=''});
+$('picked').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.clear)pdfFile=null;
+  if(b.dataset.rm){const [r]=pics.splice(+b.dataset.rm,1);URL.revokeObjectURL(r.url)}
+  showPicked()});
+$('up').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const pgs=pdfFile?pdfCount:pics.length;
+  if(!$('q').value.trim())return say('upMsg','Please write the exam question.',true);
+  if(!pdfFile&&!pics.length)return say('upMsg','Please take photos of your pages or choose a PDF.',true);
+  if(pgs<1||pgs>12)return say('upMsg','Each assignment can be 1 to 12 pages. Please split longer work into two assignments.',true);
+  if(Number(ME.user.credits)<1){say('upMsg','Not enough credits. Buy 50 more below.',true);$('buy').scrollIntoView({behavior:'smooth'});return}
+  const b=$('subBtn');b.disabled=true;busy(true,'Uploading your answer…');
+  try{
+    const blob=pdfFile||await photosToPdf(pics.map(p=>p.f));
+    if(blob.size>40e6)throw new Error('This file is too big. Please take photos instead of uploading a big PDF.');
+    const subj=$('subj').value==="Other subject"?($('other').value.trim()||"Other subject"):$('subj').value;
+    await api('submit',{subj,q:$('q').value.trim(),tm:+$('tm').value||20,pages:pgs,share:$('share').checked,pdf:await b64(blob)});
+    $('up').reset();$('otherBox').hidden=true;pics.forEach(u=>URL.revokeObjectURL(u.url));pics=[];pdfFile=null;showPicked();
+    say('upMsg','Submitted! You will get an email when your marked copy is ready.');
+    ME=await api('me');drawStudent();
+  }catch(x){say('upMsg',x.message,true)}
+  busy(false);b.disabled=false;
+});
+$('cpIban').addEventListener('click',e=>{const b=e.target;try{navigator.clipboard.writeText($('iban').textContent).then(()=>{b.textContent='Copied'},()=>{b.textContent='Select and copy it by hand'})}catch(x){b.textContent='Select and copy it by hand'}});
+$('payBtn').addEventListener('click',async()=>{
+  const f=$('rc').files[0];if(!f)return say('payMsg','Please choose your receipt first.',true);
+  if(f.size>15e6)return say('payMsg','This file is too big. Please send a photo of the receipt.',true);
+  const b=$('payBtn');b.disabled=true;busy(true,'Sending receipt…');
+  try{await api('pay',{file:await b64(f),mime:f.type||'image/jpeg'});$('rc').value='';say('payMsg','Receipt sent. Your 50 credits are added once it is approved.');ME=await api('me');drawStudent()}
+  catch(x){say('payMsg',x.message,true)}
+  busy(false);b.disabled=false;
+});
+$('sBtn').addEventListener('click',async()=>{
+  const w=$('sWhy').value.trim();if(!w)return say('sMsg','Please write a few lines first.',true);
+  $('sBtn').disabled=true;busy(true,'Sending…');
+  try{await api('scholarship',{why:w});$('sWhy').value='';ME=await api('me');drawStudent()}catch(x){say('sMsg',x.message,true);$('sBtn').disabled=false}
+  busy(false);
+});
+$('fbBtn').addEventListener('click',async()=>{
+  const t=$('fbText').value.trim();if(!t)return say('fbMsg','Please write your message first.',true);
+  const ty=document.querySelector('input[name=fbT]:checked').value;
+  $('fbBtn').disabled=true;busy(true,'Sending…');
+  try{await api('feedback',{type:ty,text:t,anon:$('fbAnon').checked});$('fbText').value='';$('fbAnon').checked=false;say('fbMsg','Thank you! Your '+ty.toLowerCase()+' has been sent.');ME=await api('me');drawStudent()}
+  catch(x){say('fbMsg',x.message,true)}
+  busy(false);$('fbBtn').disabled=false;
+});
+
+/* ---------- teacher ---------- */
+let AD=null;
+async function loadAdmin(){
+  busy(true,'Loading teacher desk…');
+  try{AD=await api('admin');drawAdmin()}catch(x){alertBox(x.message)}
+  busy(false);
+}
+function alertBox(t){$('queue').innerHTML=`<p class="msg bad">${esc(t)}</p>`}
+const isT=v=>v===true||v==='TRUE';
+function drawAdmin(){
+  $('sheetLink').href=AD.sheet;$('folderLink').href=AD.folder;
+  $('nNew').textContent=AD.subs.length;
+  $('nPay').textContent=AD.pays.filter(p=>p.status==='Pending').length;
+  $('nDone').textContent=AD.done;
+  $('nInc').textContent='Rs '+(AD.pays.filter(p=>p.status==='Approved').length*10000).toLocaleString('en-PK');
+  $('queue').innerHTML=AD.subs.length?AD.subs.map(x=>`<div class="task"><div class="top"><b>${esc(x.name)} · ${esc(x.subj)}</b><span class="soft">${esc(x.date)} · ${x.pg} ${x.pg==1?'page':'pages'} · out of ${esc(x.tm)}</span></div><div>${esc(x.q)}</div>${isT(x.share)?'<div class="soft">Agreed to Instagram sharing (name hidden)</div>':''}<div class="acts"><a class="btn ghost" href="${esc(x.file)}">Open PDF</a><input type="number" min="0" max="${esc(x.tm)}" placeholder="Marks" id="m${esc(x.id)}" aria-label="Marks"><input type="file" accept="application/pdf" id="f${esc(x.id)}" aria-label="Marked copy"><button class="go small" style="width:auto;margin:0" data-ret="${esc(x.id)}">Return</button></div></div>`).join(''):'<p class="soft">All checked. Well done!</p>';
+  $('pays').innerHTML=AD.pays.length?AD.pays.map(p=>`<div class="item"><div><h3>${esc(p.name)}</h3><div class="soft">${esc(p.email)} · ${esc(p.date)}</div><a href="${esc(p.file)}">View receipt</a></div>${p.status==='Pending'?`<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="gold small" data-pay="${esc(p.id)}">Approve +50</button><button class="ghost small" data-rej="${esc(p.id)}">Reject</button></div>`:`<span class="pill ${p.status==='Approved'?'s3':'s2'}">${esc(p.status)}</span>`}</div>`).join(''):'<p class="soft">No payments yet.</p>';
+  $('sReqs').innerHTML=AD.sreq.length?AD.sreq.map(r=>`<div class="task"><div class="top"><b>${esc(r.name)}</b><span class="soft">${esc(r.date)}</span></div><div>${esc(r.why)}</div>${r.status!=='Pending'?`<span class="pill s3">${esc(r.status)}</span>`:`<div class="acts"><button class="ghost small" data-sr="${esc(r.uid)}" data-req="${esc(r.id)}" data-n="10">Give +10 free</button><button class="gold small" data-sr="${esc(r.uid)}" data-req="${esc(r.id)}" data-n="50">Full scholarship (+50)</button><button class="ghost small" data-srno="${esc(r.id)}">Not now</button></div>`}</div>`).join(''):'<p class="soft">No requests.</p>';
+  $('fbIn').innerHTML=AD.fb.length?AD.fb.map(f=>`<div class="task"><div class="top"><b>${esc(f.type)} · ${esc(f.name)}</b><span class="soft">${esc(f.date)}</span></div><div>${esc(f.text)}</div>${isT(f.done)?'<span class="pill s3">Resolved</span>':`<div class="acts"><button class="ghost small" data-fb="${esc(f.id)}">Mark as resolved</button></div>`}</div>`).join(''):'<p class="soft">No messages.</p>';
+  $('studs').innerHTML=AD.users.map(v=>`<tr><td>${esc(v.name||'(no name)')}<div class="soft">${esc(v.email)}</div></td><td>${esc(v.credits)}</td><td>${isT(v.sch)?'Scholarship':isT(v.paid)?'Paid':'Free'}</td><td><div style="display:flex;flex-wrap:wrap;gap:6px"><button class="ghost small" data-gift="${esc(v.uid)}" data-n="10">+10 free</button><button class="gold small" data-gift="${esc(v.uid)}" data-n="50">Full (+50)</button></div></td></tr>`).join('');
+  const subjects=[...new Set(AD.lib.map(l=>l.subject))];
+  $('lSubjList').innerHTML=subjects.map(s=>`<option value="${esc(s)}">`).join('');
+  $('libList').textContent=AD.lib.length?`${AD.lib.length} PDFs in the library, in ${subjects.length} subjects.`:'The library is empty.';
+}
+async function act(btn,action,data,okText){
+  btn.disabled=true;busy(true,okText||'Saving…');
+  try{await api(action,data);AD=await api('admin');drawAdmin()}catch(x){alert2(x.message)}
+  busy(false);btn.disabled=false;
+}
+function alert2(t){const d=document.createElement('p');d.className='msg bad';d.textContent=t;$('admin').prepend(d);setTimeout(()=>d.remove(),8000)}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b||!AD)return;
+  if(b.dataset.ret){
+    const id=b.dataset.ret,m=$('m'+id),f=$('f'+id).files[0];
+    if(m.value===''){m.focus();m.placeholder='Add marks';return}
+    if(!f){alert2('Please choose the marked PDF first.');return}
+    b.disabled=true;busy(true,'Returning marked copy…');
+    try{await api('ret',{id,score:+m.value,pdf:await b64(f)});AD=await api('admin');drawAdmin()}catch(x){alert2(x.message)}
+    busy(false);b.disabled=false;
+  }
+  if(b.dataset.pay)act(b,'approvePay',{id:b.dataset.pay});
+  if(b.dataset.rej)act(b,'rejectPay',{id:b.dataset.rej});
+  if(b.dataset.gift)act(b,'gift',{uid:b.dataset.gift,n:+b.dataset.n});
+  if(b.dataset.sr)act(b,'gift',{uid:b.dataset.sr,n:+b.dataset.n,req:b.dataset.req});
+  if(b.dataset.srno)act(b,'sreqNo',{id:b.dataset.srno});
+  if(b.dataset.fb)act(b,'fbDone',{id:b.dataset.fb});
+});
+$('lBtn').addEventListener('click',async()=>{
+  const s=$('lSubj').value.trim(),t=$('lName').value.trim(),f=$('lFile').files[0];
+  if(!s||!t||!f)return say('lMsg','Please add a subject, a title and choose the PDF.',true);
+  if(f.size>45e6)return say('lMsg','This PDF is too big to add here. Put it straight into the Members\' library folder in Drive instead.',true);
+  const b=$('lBtn');b.disabled=true;busy(true,'Adding to library…');
+  try{await api('libAdd',{subject:s,title:t,free:$('lFree').checked,pdf:await b64(f)});$('lName').value='';$('lFile').value='';say('lMsg','Added to '+s+'.');AD=await api('admin');drawAdmin()}
+  catch(x){say('lMsg',x.message,true)}
+  busy(false);b.disabled=false;
+});
+$('refresh').addEventListener('click',loadAdmin);
+
+function view(a){VIEW=a?'admin':'student';$('tStu').setAttribute('aria-pressed',!a);$('tAdm').setAttribute('aria-pressed',a);if(a){show('admin');loadAdmin()}else{show('student');drawStudent()}}
+$('tStu').addEventListener('click',()=>view(false));
+$('tAdm').addEventListener('click',()=>view(true));
+}
+</script>
+</body>
+</html>
