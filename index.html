@@ -610,7 +610,7 @@ $('lBtn').addEventListener('click',async()=>{
 });
 $('refresh').addEventListener('click',loadAdmin);
 
-function view(a){VIEW=a?'admin':'student';$('tStu').setAttribute('aria-pressed',!a);$('tAdm').setAttribute('aria-pressed',a);if(a){show('admin');loadAdmin()}else{show('student');drawStudent()}}
+async function view(a){VIEW=a?'admin':'student';$('tStu').setAttribute('aria-pressed',!a);$('tAdm').setAttribute('aria-pressed',a);if(a){show('admin');loadAdmin()}else{show('student');drawStudent();busy(true,'Loading…');try{ME=await api('me');drawStudent()}catch(e){}busy(false)}}
 $('tStu').addEventListener('click',()=>view(false));
 $('tAdm').addEventListener('click',()=>view(true));
 }
