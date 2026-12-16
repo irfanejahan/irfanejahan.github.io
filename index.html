@@ -373,12 +373,16 @@ const SUBJECTS={
 $('subj').innerHTML=Object.entries(SUBJECTS).map(([g,l])=>`<optgroup label="${esc(g)}">${l.map(s=>`<option>${esc(s)}</option>`).join('')}</optgroup>`).join('');
 $('subj').addEventListener('change',()=>{$('otherBox').hidden=$('subj').value!=="Other subject"});
 const FREE=[
+{t:"Free PDF",n:"Basic Grammar",d:"Tenses, active & passive voice, narration and translation, with exercises · 26 pages",u:"https://drive.google.com/file/d/1GhUnKLWuLox1szt6SEnJdGJpoWobWV0n/view?usp=drivesdk"},
+{t:"Checked sample",n:"Sample of Evaluated / Checked Assignment: Essay Outline",d:"See how answers are marked: numbered remarks, marks and tips",u:"https://drive.google.com/file/d/1yPQon_29-YCHJ71oXoFZY2PnROMdyLWT/view?usp=drivesdk"},
+{t:"Checked sample",n:"Sample of Evaluated / Checked Assignment: Climate Change Essay · 13/20",d:"Outline, introduction and conclusion with 16 numbered remarks",u:"https://drive.google.com/file/d/1syngQRpIZyyRX9Ujdh17rpgiuDbILbhh/view?usp=drivesdk"},
+{t:"Checked sample",n:"Sample of Evaluated / Checked Assignment: Day 5 Précis, Comprehension & Translation · 14/20",d:"From the 20-Day Précis & Composition course, with 11 numbered remarks",u:"https://drive.google.com/file/d/1prQ78j6R3AXoFgvkpwfb1OM6TTeyWvxH/view?usp=drivesdk"},
  {t:"PDF",n:"30 CSS / PMS Essay Outlines Booklet",d:"Thesis, arguments, facts and way forward for 30 topics",u:"https://drive.google.com/drive/folders/1GkuA3CUjv9C3m8ruH0hVq57m7z_5CPdQ"},
  {t:"Video course",n:"CSS / PMS Essay Outlines",d:"All 30 essay episodes in Urdu + English",u:"https://www.youtube.com/playlist?list=PLcal5CnpxARY"},
  {t:"Video course",n:"Everyday Science MCQs",d:"80 parts with answers",u:"https://www.youtube.com/@lrfan-e-jahan"},
  {t:"Video course",n:"Islamic Studies MCQs",d:"Short videos for quick revision",u:"https://www.youtube.com/@lrfan-e-jahan"}
 ];
-$('resList').innerHTML=FREE.map(r=>`<a href="${esc(r.u)}"><span class="tag">${esc(r.t)}</span><b>${esc(r.n)}</b><span>${esc(r.d)}</span></a>`).join('');
+$('resList').innerHTML=FREE.map(r=>`<a href="${esc(r.u)}" target="_blank" rel="noopener"><span class="tag">${esc(r.t)}</span><b>${esc(r.n)}</b><span>${esc(r.d)}</span></a>`).join('');
 
 /* ---------- helpers ---------- */
 let busyN=0;
