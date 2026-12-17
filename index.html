@@ -14,7 +14,7 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a17);--ink:light-dark(#14201c,#e9f1ee);--soft:light-dark(#5a6b65,#a3b6af);--main:#0b5d45;--main2:light-dark(#e6f2ee,#16302a);--gold:#f0b429;--red:#c0392b;--line:light-dark(#d9e4e0,#26403a);--card:light-dark(#ffffff,#13231f)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.1;margin:0 0 .4em}
 button,input,select,textarea{font:inherit;font-size:16px}
 button{cursor:pointer;border:0;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:600}
@@ -130,8 +130,21 @@ th{font-size:13px;color:var(--soft);font-weight:600}
 .warn{background:#fff3d1;color:#5a4000;border-radius:12px;padding:12px 14px;font-size:14px;margin-top:12px}
 </style>
 <main class="wrap">
-<style>.subbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:#fff0ef;border:2px solid #e62117;border-radius:14px;padding:12px 14px;margin:12px 0}.subbar b{color:#14201c}.subbar a{background:#e62117;color:#fff;font-weight:800;text-decoration:none;padding:10px 16px;border-radius:10px;font-size:16px;white-space:nowrap}</style>
+<style>.subbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:#fff0ef;border:2px solid #e62117;border-radius:14px;padding:12px 14px;margin:12px 0}.subbar,.subbar span,.subbar b{color:#14201c}.subbar a{background:#e62117;color:#fff;font-weight:800;text-decoration:none;padding:10px 16px;border-radius:10px;font-size:16px;white-space:nowrap}</style>
 
+<style>
+.steps3{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:16px 0 4px}
+.steps3 a{display:block;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 18px}
+.steps3 a:hover{border-color:var(--gold)}
+.steps3 .n{display:inline-flex;width:34px;height:34px;border-radius:50%;background:#0b5a43;color:#fff;font-weight:800;align-items:center;justify-content:center;margin-bottom:6px}
+.steps3 b{display:block;font-size:20px;margin-bottom:2px}
+.steps3 span{font-size:16px;color:var(--soft)}
+</style>
+<div class="steps3" aria-label="What you get">
+  <a href="#pp"><div class="n">1</div><b>Free study material</b><span>Past papers, solved papers and notes. Free for everyone.</span></a>
+  <a href="https://www.youtube.com/channel/UCEoq3qqj2I-AQ4f1JtU3JBA?sub_confirmation=1" target="_blank" rel="noopener"><div class="n">2</div><b>Free video lessons</b><span>Watch and subscribe on YouTube: Irfan e Jahan.</span></a>
+  <a href="#welcome" onclick="var w=document.getElementById('welcome');if(w&&w.hidden){var st=document.getElementById('student');if(st&&!st.hidden){st.scrollIntoView();return false}}"><div class="n">3</div><b>Get your answers checked</b><span>First 3 free. Then Rs 10,000 for 50 papers.</span></a>
+</div>
 <!-- CSS past papers: free for everyone -->
 <style>
 #pp{background:linear-gradient(135deg,#0b5a43,#08402f);color:#fff;border-radius:18px;padding:22px;margin:16px 0 20px;border:3px solid var(--gold)}
@@ -150,7 +163,7 @@ th{font-size:13px;color:var(--soft);font-weight:600}
   <span class="badge">FREE FOR EVERYONE · NO SIGN-IN</span>
   <h2 id="ppH">CSS Past Papers 2016–2026</h2>
   <p><b>All 52 subjects · 600+ papers · 11 years</b> — one PDF per subject, every year in order, with bookmarks.</p>
-  <p>⭐ <b>Solved papers now in the Members' library:</b> Pakistan Affairs and Current Affairs (2016–2026) and Islamic Studies (2025–2026), with more subjects added every week. <b>Free for every signed-in student.</b></p>
+  <p>⭐ <b>Solved papers now in the Free library:</b> Pakistan Affairs and Current Affairs (2016–2026) and Islamic Studies (2025–2026), with more subjects added every week. <b>Free for every signed-in student.</b></p>
   <a class="ppbtn" href="https://drive.google.com/drive/folders/1rl4d8V6mO2Omnlza23NdUGhiJmJwqM8j" target="_blank" rel="noopener">📂 Open all past papers</a>
   <details>
     <summary>Choose your subject ▾</summary>
