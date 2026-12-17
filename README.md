@@ -1,2 +1,2 @@
 # irfanejahan.github.io
-Irfan e Jahan · Iqbal Online Evaluation Portal (irfanejahan.com)
+Irfan e Jahan · CSS and PMS Library (irfanejahan.com)
