@@ -448,7 +448,7 @@ async function api(action,data){
   if(!j.ok)throw new Error(j.error||'Something went wrong. Please try again.');
   return j.data;
 }
-function show(which){['welcome','setup','student','admin'].forEach(k=>$(k).hidden=k!==which)}
+function show(which){['welcome','setup','student','admin'].forEach(k=>$(k).hidden=k!==which);const pp=$('pp'),zin=$('zin'),fr=$('free');if(pp&&zin&&fr){if(which==='student'||which==='admin'){fr.before(pp);fr.before(zin)}else{$('welcome').before(pp);pp.after(zin)}}}
 
 /* ---------- photos -> PDF ---------- */
 function loadImg(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>ok({i,u});i.onerror=()=>no(new Error('A photo could not be read. Please take it again.'));i.src=u})}
