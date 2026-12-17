@@ -150,7 +150,7 @@ th{font-size:13px;color:var(--soft);font-weight:600}
   <span class="badge">FREE FOR EVERYONE · NO SIGN-IN</span>
   <h2 id="ppH">CSS Past Papers 2016–2026</h2>
   <p><b>All 52 subjects · 600+ papers · 11 years</b> — one PDF per subject, every year in order, with bookmarks.</p>
-  <p>⭐ <b>Solved papers now in the Members' library:</b> Pakistan Affairs and Current Affairs (2016–2026) and Islamic Studies (2025–2026), with more subjects added every week (Rs 10,000 package or scholarship).</p>
+  <p>⭐ <b>Solved papers now in the Members' library:</b> Pakistan Affairs and Current Affairs (2016–2026) and Islamic Studies (2025–2026), with more subjects added every week. <b>Free for every signed-in student.</b></p>
   <a class="ppbtn" href="https://drive.google.com/drive/folders/1rl4d8V6mO2Omnlza23NdUGhiJmJwqM8j" target="_blank" rel="noopener">📂 Open all past papers</a>
   <details>
     <summary>Choose your subject ▾</summary>
@@ -222,7 +222,7 @@ th{font-size:13px;color:var(--soft);font-weight:600}
     </div>
     <div class="card">
       <h2 style="font-size:26px"><b>50 assignments</b> · each up to <b>12 pages</b> · just <b>Rs 10,000</b></h2>
-      <p style="margin:0">All CSS and PMS Punjab subjects. No time limit: credits never expire. The package also opens the members' library: the complete PMS Punjab 2026-27 Booklets and more.</p>
+      <p style="margin:0">All CSS and PMS Punjab subjects. No time limit: credits never expire. All study material in the library is free for everyone; you pay only for evaluation.</p>
       <p style="margin:10px 0 0;font-weight:600">Can't afford it? Sign in and apply for a free scholarship.</p>
     </div>
   </div>
@@ -320,8 +320,8 @@ th{font-size:13px;color:var(--soft);font-weight:600}
   </div>
 
   <div class="card" id="libCard" style="margin-top:20px">
-    <h2>Members' library</h2>
-    <p class="soft" style="margin:0">Notes, booklets and past papers for every subject, for students on the Rs 10,000 package or a scholarship.</p>
+    <h2>Free library</h2>
+    <p class="soft" style="margin:0">Notes, booklets, past papers and solved papers for every subject, free for every student. Only evaluation of your answers is paid.</p>
     <div class="subbar"><span>▶ <b>Free study material is supported by our YouTube channel.</b> Please subscribe to <b>Irfan e Jahan</b> for new lessons every week.</span><a href="https://www.youtube.com/channel/UCEoq3qqj2I-AQ4f1JtU3JBA?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
     <div id="libLock"></div>
     <div class="shelves" id="shelves"></div>
@@ -395,7 +395,7 @@ footer small{display:block;opacity:.75}
 <section id="free">
   <div class="wrap">
     <h2>Free for everyone</h2>
-    <p>A taste of Irfan e Jahan for every visitor. The full subject library opens with the Rs 10,000 package.</p>
+    <p>A taste of Irfan e Jahan for every visitor. Sign in to open the full free library.</p>
     <div class="res" id="resList"></div>
   </div>
 </section>
@@ -541,7 +541,7 @@ function drawStudent(){
   $('sBtn').disabled=!!(sr&&sr.status==='Pending');
   if(sr)say('sMsg',sr.status==='Pending'?'Request sent. You will hear back soon.':sr.status==='Not approved'?'We could not approve your request this time.':'Approved! Your free credits have been added.',sr.status==='Not approved');
   $('fbMine').innerHTML=ME.fb.slice().reverse().map(f=>`<div class="item"><div><h3>${esc(f.type)}</h3><div class="soft">${esc(f.date)}</div></div><span class="pill ${f.done===true||f.done==='TRUE'?'s3':'s1'}">${f.done===true||f.done==='TRUE'?'Resolved':'Received'}</span></div>`).join('');
-  const open=u.paid===true||u.paid==='TRUE'||ME.teacher;
+  const open=true;
   $('libLock').innerHTML=open?'':`<div class="lock"><b>Locked. Buy the 50-assignment package to open the library${ME.libCount?` (${ME.libCount} PDFs)`:''}.</b><a class="btn gold" href="#buy">Buy package</a></div>`;
   const shelves={};ME.lib.forEach(l=>{(shelves[l.subject]=shelves[l.subject]||[]).push(l)});
   $('shelves').innerHTML=Object.keys(shelves).length?Object.entries(shelves).map(([k,l])=>`<div class="shelf"><h3>${esc(k)}</h3><ul>${l.map(t=>`<li><span>${esc(t.title)}</span><a class="btn ghost" href="${esc(t.url)}">Open</a></li>`).join('')}</ul></div>`).join(''):(open?'<p class="soft">The library is being filled. Please check back soon.</p>':'');
